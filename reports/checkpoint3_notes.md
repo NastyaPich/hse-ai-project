@@ -1,6 +1,6 @@
 # Чекпойнт 3: первые ML-модели — заметки
 
-Ноутбук с объяснениями, графиками и выводами: `notebooks/ML.ipynb`. Код: `src/ml_utils.py` (фолды, признаки, метрики, модели), `src/train_models.py` (расчёты по шагам). Числа ниже — из `reports/ml_results.csv`.
+Ноутбук с объяснениями, графиками и выводами: `notebooks/ML_legacy.ipynb`. Код: `src/ml_utils.py` (фолды, признаки, метрики, модели), `src/train_models.py` (расчёты по шагам). Числа ниже — из `reports/ml_results.csv`.
 
 ## Что сделано
 - **Цель:** log(цена за м²), площадь = `floorAreaSqM_filled`; прогноз цены = exp(прогноз) × площадь. Все метрики в цене.
@@ -44,5 +44,5 @@
 pip install -r requirements.txt
 python src/build_dataset.py        # база data/processed/*_enriched.csv (~1 мин)
 python src/train_models.py         # все шаги (~30 мин на 4 ядрах): reports/ml_*.csv, models/lgbm_final.txt
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace ML.ipynb
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace ML_legacy.ipynb
 ```
