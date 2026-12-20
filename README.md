@@ -147,42 +147,11 @@ data/
 pip install -r requirements.txt
 ```
 
-**2. Основная база** (очистка, признаки, итоговый набор) — одной командой, около минуты:
-
-```bash
-python src/build_dataset.py
-```
-
-Скрипт берёт всё из репозитория: исходные данные прямо из архива Kaggle (распаковывать не нужно) и внешние данные из `data/external/`. Интернет не нужен. Результат в `data/processed/`: `train_enriched.csv` и `test_enriched.csv` (все признаки и флаги очистки), `train_final.csv` и `test_final.csv` (итоговые 15 признаков, флаги и заполненные пропуски). Почему выбраны именно эти признаки, описано в [`FEATURES.md`](FEATURES.md) и в разделе 7 `EDA.ipynb`.
-
-**Проверка, что база собралась точно такой же**, — контрольные суммы SHA-256 (у одинаковых файлов они совпадают, у различающихся хотя бы на один символ — нет):
-
-```bash
-sha256sum data/processed/train_final.csv data/processed/test_final.csv
-```
-
-Ожидаемый результат (pandas 3.0.5, numpy 2.5.3):
-
-```
-657288d7cf47ab92077f464c8fc040c47e317650c7ad3088a1d108f8d91bcff6  data/processed/train_final.csv
-1d83d76ed7d113630eae0924450dd7159ebeb1da5eb10398e0490e31503dc667  data/processed/test_final.csv
-```
-
-Сборка с нуля из репозитория проверена: все четыре файла совпадают с базой, по которой считались EDA и модели. С другими версиями pandas и numpy суммы могут отличаться из-за записи дробных чисел (последние знаки после запятой), сами значения при этом те же.
+**2. Основная база.** Следуйте [инструкции по сборке](data/BUILD_DATASET.md).
 
 **3. EDA.** Откройте `notebooks/EDA.ipynb` и запустите все ячейки по порядку (Run All). Разделы 1–6 читают исходные данные (распакованные CSV, архив или скачивают архив с GitHub), раздел 7 — базу из шага 2.
 
-**4. Обновить внешние данные** (необязательно, нужен интернет). Числа в EDA и абляции после этого могут немного измениться:
-
-```bash
-python src/fetch_external.py stations
-```
-
-```bash
-python src/fetch_external.py postcodes
-```
-
-Файл IMD 2019 (`ID 2019 for London.xlsx`) скачивается вручную с [London Datastore](https://data.london.gov.uk/dataset/indices-of-deprivation) в `data/external/`.
+**4. Обновление внешних данных.** При необходимости следуйте [инструкции в папке data](data/BUILD_DATASET.md#обновление-внешних-данных).
 
 **5. Проверка вклада групп признаков** (абляция на 2021–2023 годах, 10–30 минут в зависимости от компьютера):
 
@@ -280,9 +249,10 @@ curl -f -X POST http://127.0.0.1:8000/forward \
 
 Из корня проекта с Python 3.12:
 
+Подготовьте базу по [инструкции в папке data](data/BUILD_DATASET.md), затем выполните:
+
 ```bash
 pip install -r requirements-dev.txt
-python src/build_dataset.py
 python -m service.train
 ruff check
 mypy
