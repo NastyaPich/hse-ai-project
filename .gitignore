@@ -25,3 +25,11 @@ venv/
 
 # Системные файлы
 .DS_Store
+
+# ML service
+.env
+*.joblib
+*.sqlite3
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
